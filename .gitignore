@@ -14,6 +14,7 @@ ask1a
 ask1b
 ask1c
 ask1d
+ask3
 gpu_omp
 reader.*
 mytests
@@ -21,3 +22,4 @@ load.py
 cuda
 bench
 .venv
+!README_ASSETS/*.png
