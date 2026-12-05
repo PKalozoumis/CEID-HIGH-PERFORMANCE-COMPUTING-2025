@@ -1,5 +1,6 @@
 CC = mpicc
 CFLAGS ?=
+ZFP_PATH = ../../zfp
 
 .PHONY: clean
 
@@ -15,7 +16,7 @@ ask1c: ask1c.c
 	${CC} ${CFLAGS} -fopenmp ask1c.c -o ask1c
 
 ask1d: ask1d.c
-	${CC} ${CFLAGS} ask1d.c -o ask1d -fopenmp -L ${ZFP_PATH}/build/lib/ -I ${ZFP_PATH}/include/ -lzfp -lm
+	${CC} ${CFLAGS} ask1d.c -o ask1d -fopenmp -L ${ZFP_PATH}/lib/ -I ${ZFP_PATH}/include/ -lzfp -lm
 
 clean:
 	rm -f ask1a

@@ -8,3 +8,16 @@ io*
 myenv/
 *Zone.Identifier
 *.npz
+venv
+__pycache__
+ask1a
+ask1b
+ask1c
+ask1d
+gpu_omp
+reader.*
+mytests
+load.py
+cuda
+bench
+.venv

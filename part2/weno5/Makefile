@@ -21,4 +21,6 @@ clean:
 	@rm -f bench
 	@rm -f bench.o
 	@rm -f weno_simd.o
+	@rm -f weno_original.o
+	@rm -f weno_avx.o
 

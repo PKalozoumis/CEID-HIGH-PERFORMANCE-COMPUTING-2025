@@ -41,8 +41,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Grid search parallelization', allow_abbrev=False)
     parser.add_argument("-ns", action="store", type=int,default=20000, help="Number of samples")
     parser.add_argument("-nf", action="store", type=int,default=10, help="Number of features")
-    parser.add_argument("-v1", action="store", type=int,default=16, help="Small value for neurons")
-    parser.add_argument("-v2", action="store", type=int,default=32, help="Large value for neurons")
+    parser.add_argument("-v1", action="store", type=int, default=16, help="Minimum number for neurons")
+    parser.add_argument("-v2", action="store", type=int, default=32, help="Maximum number for neurons")
     args = parser.parse_args()
 
     X, y = make_classification(n_samples=args.ns, random_state=42, n_features=args.nf, n_informative=args.nf, n_redundant=0, class_sep=0.8)

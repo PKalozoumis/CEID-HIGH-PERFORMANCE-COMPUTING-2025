@@ -68,8 +68,8 @@ if __name__ == "__main__":
 
     parser.add_argument("-ns", action="store", type=int, default=20000, help="Number of samples")
     parser.add_argument("-nf", action="store", type=int, default=10, help="Number of features")
-    parser.add_argument("-v1", action="store", type=int, default=16, help="Small value for neurons")
-    parser.add_argument("-v2", action="store", type=int, default=32, help="Large value for neurons")
+    parser.add_argument("-v1", action="store", type=int, default=16, help="Minimum number for neurons")
+    parser.add_argument("-v2", action="store", type=int, default=32, help="Maximum number for neurons")
 
     args = parser.parse_args()
 

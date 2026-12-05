@@ -1,0 +1,16 @@
+[project]
+name = "hpc"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "PKalozoumis", email = "panagiotis.kalozoumis@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "mpi4py>=4.1.2",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.9.1",
+]
