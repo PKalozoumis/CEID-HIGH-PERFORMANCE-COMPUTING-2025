@@ -48,9 +48,9 @@ As its calculation involves vector operations, with no dependencies between vect
 
 - **OpenMP SIMD** pragmas, compiled with `-O1` (`weno_simd.c`)
 
--  **AVX/SSE intrinsics**, using registers of 512 bits (AVX-512)
+-  **AVX/SSE intrinsics**, using registers of 512 bits (AVX-512) (`weno_avx.c`)
 
-Additionally, there is a **benchmark program** that launches all implementations, receives their results through **shared memory**, and compares times. A similar Python script launches the benchmark to visualize the times on a **figure**.
+Additionally, there is a **benchmark program** (`bench.c`) that launches all implementations, receives their results through **shared memory**, and compares times. A similar Python script launches the benchmark to visualize the times on a **figure**.
 
 ## CUDA (`part2/cuda`)
 
@@ -77,7 +77,7 @@ Additionally, there is a **benchmark program** that launches all implementations
 
 # Setup
 
-First, clone this repository and enter the directory:
+First, clone this repository and enter the directory. Note that this project uses `zfp` as a dependency, which has its own repository. To clone both repositories simultaneously, run the following command:
 ```bash
 git clone --recurse-submodules git@github.com:PKalozoumis/CEID-HIGH-PERFORMANCE-COMPUTING-2025.git
 
@@ -245,7 +245,7 @@ Finally, perform the [post-install actions](https://docs.nvidia.com/cuda/cuda-in
   ```
 
 > [!TIP]
-> If there is a linker problem in WSL, know that WSL2 automatically exposes these libraries from Windows under a specific path, usually `/usr/lib/wsl/lib`. Check that `libcuda.so` is present, and if so, add this path to the `LD_LIBRARY_PATH`. This may occur if you use the `runfile` install method.
+> If there is a linker problem in WSL, know that WSL2 automatically exposes these libraries from Windows under a specific path, usually `/usr/lib/wsl/lib`. Check that `libcuda.so` is present, and if so, add this path to the `LD_LIBRARY_PATH`. This problem may occur if you use the `runfile` install method.
 
 # How to Run
 
@@ -276,14 +276,14 @@ Run a demo of hybrid exscan:
 mpiexec -n 6 ./ask1b 2
 ```
 
-Run MPI I/O demo, with arrays of equal size across parallel elements
+Run MPI I/O demo, with 3D matrices of equal size across threads
 ```shell
 # First parameter is number of threads per process (e.g. 6)
 # Second parameter is dimension of the 3D matrix (e.g. 500)
 mpiexec -n 6 ./ask1c 2 500
 ```
 
-Run MPI I/O with compressed arrays and variable sizes across parallel elements
+Run MPI I/O with compressed 3D matrices and variable sizes across threads
 ```shell
 # First parameter is number of threads per process (e.g. 6)
 # Second parameter is dimension of the 3D matrix (e.g. 500)
@@ -336,7 +336,8 @@ Run the OpenMP GPU implementation of complex matrix multiplication
 
 ```shell
 # Give dimension of matrices (e.g. 1500)
-# OMP_TARGET_OFFLOAD is not required, but it helps verify that offloading is successful
+# OMP_TARGET_OFFLOAD is not required, but it helps
+# verify that offloading is successful
 OMP_TARGET_OFFLOAD=MANDATORY ./gpu_omp 1500
 ```
 
