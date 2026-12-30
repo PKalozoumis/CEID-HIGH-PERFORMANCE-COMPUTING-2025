@@ -79,7 +79,7 @@ Additionally, there is a **benchmark program** (`bench.c`) that launches all imp
 
 First, clone this repository and enter the directory. Note that this project uses `zfp` as a dependency, which has its own repository. To clone both repositories simultaneously, run the following command:
 ```bash
-git clone --recurse-submodules git@github.com:PKalozoumis/CEID-HIGH-PERFORMANCE-COMPUTING-2025.git
+git clone --recurse-submodules https://github.com/PKalozoumis/CEID-HIGH-PERFORMANCE-COMPUTING-2025.git
 
 cd CEID-HIGH-PERFORMANCE-COMPUTING-2025
 ```
